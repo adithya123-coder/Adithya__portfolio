@@ -1,0 +1,1009 @@
+
+/* =================================
+   1. GENERAL PAGE STYLING
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgb(240, 210, 193);
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* =================================
+   2. FIRST SCREEN
+================================= */
+
+.first-screen {
+    display: block;
+}
+
+#heading {
+    text-align: center;
+    padding-top: 15px;
+}
+
+
+/* =================================
+   3. HIDE PORTFOLIO INITIALLY
+================================= */
+
+.hidden-content {
+    display: none;
+}
+
+.hidden-content.show-content {
+    display: block;
+}
+
+
+/* =================================
+   4. MAIN HEADING
+================================= */
+
+h1 {
+    color: green;
+    background-color: #fff3a6;
+    border: 3px solid green;
+    border-bottom: 5px solid darkgreen;
+    text-align: center;
+    box-shadow: 8px 5px 10px #888888;
+    padding: 15px;
+    margin: 25px auto;
+    font-size: clamp(18px, 4vw, 26px);
+    border-radius: 10px;
+    width: min(90%, 700px);
+}
+
+h1:hover {
+    border-color: red;
+}
+
+.my_name {
+    position: relative;
+
+    color: red;
+    background-color: #fff3a6;
+
+    box-shadow: 8px 5px 10px #888888;
+    border-radius: 25px;
+
+    height: 550px;
+    width: 90%;
+    margin: 30px auto;
+
+    padding: 20px;
+}
+
+/* Your name */
+.heading_name {
+    position: absolute;
+  
+    top: 65px;
+    left: 5%;
+
+    margin: 20px;
+    font-size: 65px;
+    font-family: Georgia, serif;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+/* Last name */
+.heading_name span {
+    color: green;
+    font-size: 65px;
+    font-family: Georgia, serif;
+}
+
+/* Computer Science border */
+.computer-science-border {
+    position: absolute;
+
+    top: 260px;
+    left: 7%;
+
+    border: 2px solid #20a020;
+    width: 300px;
+
+    text-align: center;
+}
+
+.computer-science {
+    font-size: 20px;
+    margin: 5px;
+}
+
+/* Profile image */
+.my_image {
+    position: absolute;
+
+    width: 300px;
+    height: 350px;
+
+    object-fit: cover;
+
+    top: 120px;
+    right: 7%;
+
+    border: 2px solid blueviolet;
+    border-radius: 10px;
+}
+.explore{
+    position:absolute;
+    bottom:185px;
+    left:100px;
+    font-size: 24px;
+    color:rgb(15, 138, 19)
+}
+.span_explores{
+    color: rgb(203, 46, 18);
+    font-style:bold ;
+    font-size: 20px;
+}
+.description{
+    position:absolute;
+    border:0px solid green;
+    width: 500px ;
+    bottom: 120px;
+    left:100px;
+    color:green ;
+}
+#LinkedIn_button{
+    position:absolute;
+    bottom:40px;
+    left:270px;
+
+
+}
+#github_buttons{
+    position:absolute;
+    bottom:40px;
+    left:100px;
+}
+/* =================================
+   5. REGISTRATION FORM
+================================= */
+
+form {
+    background-color: lightblue;
+    border: 2px solid #333;
+    padding: clamp(15px, 4vw, 30px);
+    width: min(90%, 450px);
+    min-height: 520px;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 15px;
+    box-shadow: 5px 5px 12px #aaaaaa;
+}
+
+form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid gray;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    outline: none;
+    font-size: 16px;
+}
+
+form input:focus {
+    border: 2px solid blue;
+    box-shadow: 0 0 5px lightblue;
+}
+
+
+/* Submit Button */
+
+form button {
+    background-color: green;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background-color: darkgreen;
+    transform: scale(1.05);
+}
+
+
+/* =================================
+   6. REGISTRATION HEADING
+================================= */
+
+h3 {
+    color: white;
+    background-color: darkgreen;
+    border: 2px solid yellow;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px #888888;
+    padding: 12px;
+    width: min(90%, 500px);
+    margin: 25px auto;
+    transition: 0.3s;
+}
+
+h3:hover {
+    transform: scale(1.03);
+    color: #ffcccc;
+}
+
+
+/* =================================
+   7. NAVIGATION BAR
+================================= */
+
+.navbar {
+    background-color: #ffc0cb;
+    padding: 18px 12px;
+    text-align: center;
+    border-radius: 0 0 15px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 10px #888888;
+}
+
+.navbar a {
+    display: inline-block;
+    color: #222;
+    text-decoration: none;
+    font-size: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin: 5px 15px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: red;
+    border-bottom: 2px solid red;
+    padding-bottom: 5px;
+}
+
+
+/* =================================
+   8. MY DETAILS HEADING
+================================= */
+
+.my_details {
+    text-align: center;
+    color: green;
+    font-size: clamp(20px, 4vw, 25px);
+    text-transform: uppercase;
+    width: fit-content;
+    max-width: 95%;
+    margin: 25px auto;
+    position: relative;
+}
+
+.my_details::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: red;
+    bottom: -5px;
+    left: 0;
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.my_details:hover::after {
+    transform: scaleX(1);
+}
+
+
+/* =================================
+   9. PARAGRAPH
+================================= */
+
+
+
+
+/* =================================
+   10. ORDERED LIST AND SKILLS
+================================= */
+
+.my_list {
+    border: 3px solid pink;
+    border-radius: 10px;
+    background-color: lightgreen;
+    border-left: 15px solid red;
+    width: min(90%, 350px);
+    padding: 20px 25px 20px 30px;
+    margin: 25px auto;
+    font-size: 18px;
+}
+
+.my_list:hover {
+    background-color: yellow;
+}
+
+.my_list li {
+    text-align: left;
+    text-transform: capitalize;
+    padding: 8px;
+    overflow-wrap: break-word;
+}
+
+
+/* =================================
+   11. TABLE
+================================= */
+
+.table-container {
+    width: 95%;
+    margin: 25px auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    background-color: white;
+    text-align: center;
+    box-shadow: 10px 10px 12px #888888;
+}
+
+.table th,
+.table td {
+    border: 2px solid #555;
+    padding: 12px;
+}
+
+.table th {
+    background-color: #ffc0cb;
+    color: black;
+}
+
+.table tr:nth-child(even) {
+    background-color: #e8f5e9;
+}
+
+.table tr:hover {
+    background-color: #fff3cd;
+}
+
+.table th:hover {
+    background-color: #653131;
+    color: white;
+}
+
+
+/* =================================
+   12. ACHIEVEMENT IMAGES
+================================= */
+
+.achievement_images {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+    padding: 10px;
+}
+
+.achievement_images img {
+    width: min(90%, 300px);
+    height: 220px;
+    object-fit: contain;
+    border: 3px solid green;
+    border-radius: 15px;
+    padding: 10px;
+    background-image: linear-gradient(
+        to bottom right,
+        #ede49b,
+        #d86eaa
+    );
+    box-shadow: 5px 5px 10px gray;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.achievement_images img:hover {
+    transform: scale(1.04);
+    border-color: red;
+}
+
+.achievement_images img:active {
+    transform: scale(0.95);
+}
+
+
+/* =================================
+   13. MOTIVATION SECTION
+================================= */
+
+.motivation-box {
+    width: min(90%, 650px);
+    min-height: 100px;
+    margin: 25px auto;
+    padding: 25px 20px;
+    background-color: lightgreen;
+    border-left: 10px solid red;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 20px;
+    color: darkgreen;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 2px 3px 8px pink;
+}
+
+
+/* Motivation Button */
+
+.buttons {
+    display: block;
+    background-color: green;
+    color: white;
+    padding: 12px 25px;
+    border: 1px solid darkgreen;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+    margin: 20px auto;
+    max-width: 90%;
+}
+
+.buttons:hover {
+    background-color: darkgreen;
+    transform: translateY(-3px);
+}
+
+.buttons:active {
+    transform: scale(0.85);
+}
+
+
+/* =================================
+   14. CONTACT SECTION
+================================= */
+
+#contact_me {
+    background: linear-gradient(135deg, #f5d6c6, #ffe8dc);
+    padding: 35px 15px;
+    margin: 30px auto;
+    border-radius: 20px;
+    width: 95%;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.contact_me_buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    padding: 15px;
+    margin: 25px auto;
+}
+
+.contact_buttons {
+    display: inline-block;
+    background-color: green;
+    color: white;
+    padding: 12px 25px;
+    border: 1px solid darkgreen;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.contact_buttons:hover {
+    background-color: #20a020;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 100, 0, 0.3);
+}
+
+.contact_buttons:active {
+    transform: scale(0.95);
+}
+
+
+/* =================================
+   15. TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 12px 5px;
+    }
+
+    .navbar a {
+        margin: 6px 8px;
+        font-size: 13px;
+    }
+
+    form {
+        width: 90%;
+    }
+
+    .table-container {
+        width: 95%;
+    }
+
+    .achievement_images {
+        gap: 15px;
+    }
+
+}
+
+
+/* =================================
+   16. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .navbar {
+        padding: 10px 5px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+        margin: 5px 6px;
+    }
+
+    h1 {
+        font-size: 19px;
+        padding: 12px;
+        width: 92%;
+    }
+
+    h3 {
+        width: 90%;
+        font-size: 17px;
+    }
+
+    form {
+        width: 92%;
+        padding: 18px;
+        min-height: auto;
+    }
+
+    form input {
+        font-size: 16px;
+    }
+
+    p {
+        width: 92%;
+        margin: 15px auto;
+        padding: 14px;
+        text-align: left;
+    }
+
+    .my_list {
+        width: 90%;
+        font-size: 16px;
+        padding: 15px 25px;
+    }
+
+    .table {
+        font-size: 11px;
+    }
+
+    .table th,
+    .table td {
+        padding: 6px 3px;
+        border-width: 1px;
+    }
+
+    .achievement_images {
+        flex-direction: column;
+    }
+
+    .achievement_images img {
+        width: 90%;
+        max-width: 300px;
+        height: 200px;
+    }
+
+    .motivation-box {
+        font-size: 16px;
+        min-height: 100px;
+    }
+
+    .contact_me_buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .contact_buttons {
+        width: min(85%, 250px);
+    }
+
+    .buttons {
+        width: 85%;
+    }
+
+    .my_details {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =================================
+   17. REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* Main profile section */
+    .my_name {
+        width: 94%;
+        height: auto;
+        min-height: 650px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+    }
+
+    /* Name heading */
+    .heading_name {
+        position: static;
+        margin: 20px 0;
+        font-size: clamp(35px, 7vw, 55px);
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .heading_name span {
+        font-size: inherit;
+    }
+
+    /* Course name */
+    .computer-science-border {
+        position: static;
+        width: min(80%, 300px);
+        margin: 15px auto;
+    }
+
+    /* Profile image */
+    .my_image {
+        position: static;
+        display: block;
+        width: 250px;
+        height: 300px;
+        object-fit: cover;
+        margin: 25px auto;
+    }
+
+    /* Explore text */
+    .explore {
+        position: static;
+        text-align: center;
+        margin: 15px auto;
+        font-size: 22px;
+    }
+
+    /* Description */
+    .description {
+        position: static;
+        width: 90%;
+        max-width: 500px;
+        margin: 10px auto;
+        text-align: center;
+    }
+
+    /* Social buttons */
+    #LinkedIn_button,
+    #github_buttons {
+        position: static;
+        margin: 10px;
+    }
+
+    /* Navigation */
+    .navbar a {
+        margin: 6px 8px;
+        font-size: 13px;
+    }
+
+    /* Certificates */
+    .achievement_images {
+        gap: 15px;
+    }
+
+    .achievement_images img {
+        max-width: 280px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE PHONES
+========================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    /* Navigation bar */
+    .navbar {
+        padding: 10px 5px;
+    }
+
+    .navbar a {
+        display: inline-block;
+        font-size: 11px;
+        margin: 5px 6px;
+    }
+
+    /* Welcome heading */
+    h1 {
+        width: 94%;
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    /* Profile section */
+    .my_name {
+        width: 94%;
+        min-height: auto;
+        height: auto;
+        padding: 20px 12px;
+        margin: 20px auto;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Name */
+    .heading_name {
+        position: static;
+        width: 100%;
+        margin: 15px 0;
+        font-size: clamp(30px, 9vw, 42px);
+        line-height: 1.25;
+        text-align: center;
+        overflow-wrap: break-word;
+    }
+
+    .heading_name span {
+        font-size: inherit;
+    }
+
+    /* Computer Science */
+    .computer-science-border {
+        position: static;
+        width: 85%;
+        max-width: 280px;
+        margin: 15px auto;
+    }
+
+    .computer-science {
+        font-size: 17px;
+    }
+
+    /* Profile image */
+    .my_image {
+        position: static;
+        width: min(75%, 230px);
+        height: 280px;
+        display: block;
+        object-fit: cover;
+        margin: 20px auto;
+        border-radius: 12px;
+    }
+
+    /* Explore text */
+    .explore {
+        position: static;
+        width: 100%;
+        text-align: center;
+        font-size: 20px;
+        margin: 15px auto;
+    }
+
+    .span_explores {
+        font-size: 19px;
+    }
+
+    /* Description */
+    .description {
+        position: static;
+        width: 95%;
+        max-width: 400px;
+        margin: 10px auto;
+        padding: 5px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    /* LinkedIn and GitHub buttons */
+    #LinkedIn_button,
+    #github_buttons {
+        position: static;
+        display: inline-block;
+        width: min(80%, 220px);
+        margin: 8px auto;
+        text-align: center;
+    }
+
+    /* Details heading */
+    .my_details {
+        font-size: 20px;
+        margin: 25px auto;
+    }
+
+    /* Lists */
+    .my_list {
+        width: 90%;
+        font-size: 15px;
+        padding: 15px 25px;
+    }
+
+    /* Timetable */
+  .table-container {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        min-width: 700px;
+        font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px;
+        white-space: nowrap;
+    }
+
+    /* Registration form */
+    form {
+        width: 92%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    form input {
+        font-size: 16px;
+    }
+
+    /* Certificates */
+   /* Two certificate boxes side by side on mobile */
+.achievement_images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    padding: 8px;
+    margin: 20px auto;
+}
+
+.achievement_images img {
+    width: 100%;
+    max-width: none;
+    height: 150px;
+    object-fit: contain;
+    padding: 5px;
+    border: 2px solid green;
+    border-radius: 12px;
+}
+
+    /* Motivation */
+    .motivation-box {
+        width: 90%;
+        font-size: 16px;
+        padding: 20px 12px;
+    }
+
+    .buttons {
+        width: 85%;
+    }
+
+    /* Contact section */
+    #contact_me {
+        width: 94%;
+        padding: 25px 10px;
+    }
+
+    .contact_me_buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .contact_buttons {
+        width: min(85%, 250px);
+    }
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 350px) {
+
+    .heading_name {
+        font-size: 28px;
+    }
+
+    .my_image {
+        width: 85%;
+        height: 250px;
+    }
+
+    .navbar a {
+        font-size: 10px;
+        margin: 4px;
+    }
+
+    .computer-science-border {
+        width: 95%;
+    }
+}

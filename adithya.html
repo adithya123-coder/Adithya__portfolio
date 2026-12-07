@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adithya's Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FIRST SCREEN: WELCOME HEADING -->
+
+    <section id="heading" class="first-screen">
+        <h1>Welcome to Adithya's Portfolio</h1>
+    </section>
+
+
+    <!-- FIRST SCREEN: REGISTRATION FORM -->
+
+    <section id="form_section" class="first-screen">
+
+        <form id="registration-form">
+
+            <h3 class="heading_register">Registration Form</h3>
+
+            <label for="name">Name:</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="email">Email:</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password:</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter a strong password"
+                required
+                minlength="6"
+            >
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- MAIN PORTFOLIO: HIDDEN INITIALLY -->
+
+    <div id="portfolio-content" class="hidden-content">
+
+        <!-- Navigation Bar -->
+
+        <nav class="navbar">
+
+           
+            <a href="#list_section">Details</a>
+            <a href="#table_dir">Data</a>
+            <a href="#skills_section">Skills</a>
+            <a href="#achievements_section">Achievements</a>
+             <a href="#motivation_section">Motivation</a>
+
+        </nav>
+
+<!--MY name and details -->
+
+
+        <section id="list_section">
+   <div class="my_name">
+            <h5 class="heading_name">sai adithya <br><span>Godavarthi. </span>
+            </h5>
+            <div class="computer-science-border">
+            <p class="computer-science">
+             Computer Science</p>
+            </div>
+            <p class="explore">I <span class="span_explores">explores  </span><span class="subjects"> </span></p>
+            <img class="my_image" src="my_image.png" alt="Adithya Image" width="250px" height="400px">
+            <p class="description">A CIC student building at the intersection of AI, cybersecurity, IoT and blockchain — turning ideas into practical digital experiences.</p>
+               <a
+                    href="https://www.linkedin.com/in/sai-adithya-godavarthi-313057320"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact_buttons"
+                    id="LinkedIn_button">
+                    LinkedIn ↗
+                </a>
+                
+                <a
+                    href="https://github.com/saiadithya2006g-oss"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact_buttons"
+                    id="github_buttons">
+                    GitHub ↗
+                </a>
+        </div>
+
+            <h2 class="my_details">My Details</h2>
+
+            <ol type="A" class="my_list">
+
+                <li>Name: Adithya</li>
+                <li>I am from MVGR College</li>
+                <li>I think I am a bright student</li>
+                <li>Thank you</li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- Timetable Section -->
+
+        <section id="table_dir">
+
+            <h2 class="my_details">My Time Table</h2>
+
+            <div class="table-container">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>9:00-10:00</th>
+                            <th>10:00-11:00</th>
+                            <th>11:00-12:00</th>
+                            <th>12:00-1:00</th>
+                            <th>2:00-3:00</th>
+                            <th>3:00-4:00</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <th>Monday</th>
+                            <td>BA</td>
+                            <td>OOAD</td>
+                            <td>MPI</td>
+                            <td rowspan="4">LUNCH</td>
+                            <td>WT</td>
+                            <td>SA</td>
+                        </tr>
+
+                        <tr>
+                            <th>Tuesday</th>
+                            <td>TA</td>
+                            <td>WT</td>
+                            <td>MPI</td>
+                            <td>OOAD</td>
+                            <td>SA</td>
+                        </tr>
+
+                        <tr>
+                            <th>Wednesday</th>
+                            <td>MPI</td>
+                            <td>BA</td>
+                            <td>OOAD</td>
+                            <td>WT</td>
+                            <td>SA</td>
+                        </tr>
+
+                        <tr>
+                            <th>Thursday</th>
+                            <td>OOAD</td>
+                            <td>WT</td>
+                            <td>MPI</td>
+                            <td>BA</td>
+                            <td>SA</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Skills Section -->
+
+        <section id="skills_section">
+
+            <h2 class="my_details">My Skills</h2>
+
+            <ul class="my_list">
+
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>Java</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- Achievements Section -->
+
+        <section id="achievements_section">
+
+            <h2 class="my_details">My Achievements</h2>
+
+            <div class="achievement_images">
+
+                <img src="certificate1.png" alt="My Certificate 1">
+                <img src="certificate2.png" alt="My Certificate 2">
+                <img src="certificate3.png" alt="My Certificate 3">
+                <img src="certificate4.png" alt="My Certificate 4">
+                <img src="certificate5.png" alt="My Certificate 5">
+                <img src="certificate6.png" alt="My Certificate 6">
+                <img src="certificate7.png" alt="My Certificate 7">
+                <img src="certificate8.png" alt="My Certificate 8">
+
+            </div>
+
+        </section>
+
+
+        <!-- Motivation Section -->
+
+        <section id="motivation_section">
+
+            <h2 class="my_details">My Motivation Lines</h2>
+
+            <p class="motivation-box" id="motivation-line"></p>
+
+            <button class="buttons" id="next-line">
+                Next Line
+            </button>
+
+        </section>
+
+
+        <!-- Contact Section -->
+
+        <section id="contact_me">
+
+            <h2 class="my_details">My Contact</h2>
+
+            <div class="contact_me_buttons">
+
+                <a href="tel:+91XXXXXXXXXX" class="contact_buttons">
+                    Phone Number
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/sai-adithya-godavarthi-313057320"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact_buttons">
+                    LinkedIn ↗
+                </a>
+
+                <a
+                    href="https://github.com/saiadithya2006g-oss"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact_buttons">
+                    GitHub ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="javascript.js"></script>
+
+</body>
+</html>
