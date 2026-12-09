@@ -31,6 +31,66 @@ form.addEventListener("submit", function(event) {
 });
 
 
+// DASHBOARD MENU
+
+
+// GET DASHBOARD BUTTON AND MENU
+
+let menuButton = document.querySelector("#menu-toggle");
+
+let menu = document.querySelector("#nav-menu");
+
+
+// OPEN AND CLOSE MENU
+
+menuButton.addEventListener("click", function() {
+
+    menu.classList.toggle("active");
+
+});
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+let links = document.querySelectorAll("#nav-menu a");
+
+links.forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        menu.classList.remove("active");
+
+    });
+
+});
+
+
+// CLOSE MENU WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".menu-container")) {
+
+        menu.classList.remove("active");
+
+    }
+
+});
+
+
+// Close menu when clicking outside
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".menu-container")) {
+
+        menuList.classList.remove("active");
+        menuButton.setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
 // =======================================
 // 2. REGISTRATION HEADING HOVER EFFECT
 // =======================================
@@ -148,7 +208,6 @@ achievementImages.forEach(function(image, index) {
         );
 
     });
-
 });
 
 

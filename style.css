@@ -28,6 +28,110 @@ img {
 }
 
 
+/* DASHBOARD MENU CONTAINER */
+
+.menu-container {
+    position: relative;
+    height: 30px;
+}
+
+/* DASHBOARD BUTTON */
+
+.dashboard-button {
+    position:absolute;
+    right: 10px;
+    padding: 12px 10px;
+    top:-30px;
+    border: 1px solid gray;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.dashboard-button:hover{
+   
+    background-color: pink;
+    color: rgb(119, 7, 54);
+    transform: scale(1.05);
+}
+
+/* MENU LIST */
+
+.menu-list {
+    display: none;
+
+    position: absolute;
+    top: 55px;
+    right: 10px;
+
+    width: 210px;
+    padding: 10px;
+
+    background-color: rgb(77, 10, 101);
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+
+    flex-direction: column;
+    gap: 5px;
+
+    z-index: 2000;
+}
+
+/* SHOW MENU WHEN ACTIVE */
+
+.menu-list.active {
+    display: flex;
+}
+
+/* MENU LINKS */
+
+.menu-list a {
+    text-decoration: none;
+    color: black;
+
+    padding: 12px;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+
+.menu-list a:hover {
+    background-color: pink;
+    color: purple;
+    transform: scale(1.05);
+}
+.home-button {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.home-button svg {
+    width: 40px;
+    height: 40px;
+    fill: currentColor;
+}
+
+.home-button:hover {
+    transform: translateX(-50%) scale(1.12);
+}
 /* =================================
    2. FIRST SCREEN
 ================================= */
@@ -58,7 +162,15 @@ img {
 /* =================================
    4. MAIN HEADING
 ================================= */
-
+.signature{
+    width: 250px;
+    height:80px;
+    padding: 0px;
+    position: absolute;
+    top:0px;
+    margin: 7px;
+    left:30px;
+}
 h1 {
     color: green;
     background-color: #fff3a6;
@@ -83,7 +195,7 @@ h1:hover {
     color: red;
     background-color: #fff3a6;
 
-    box-shadow: 8px 5px 10px #888888;
+    box-shadow: 8px 5px 8px #af138d;
     border-radius: 25px;
 
     height: 550px;
@@ -266,19 +378,20 @@ h3:hover {
 ================================= */
 
 .navbar {
-    background-color: #ffc0cb;
+    background: linear-gradient(90deg, pink, #9c19b0,pink );
+  border-bottom: 2px solid #ed00ff;
+  box-shadow: 0 4px 18px #36093b66;
     padding: 18px 12px;
     text-align: center;
     border-radius: 0 0 15px 15px;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 3px 10px #888888;
 }
 
 .navbar a {
     display: inline-block;
-    color: #222;
+    color: pink;
     text-decoration: none;
     font-size: 15px;
     text-transform: uppercase;
@@ -288,8 +401,8 @@ h3:hover {
 }
 
 .navbar a:hover {
-    color: red;
-    border-bottom: 2px solid red;
+    color: rgb(93, 15, 69);
+    border-bottom: 2px solid rgb(205, 150, 189);
     padding-bottom: 5px;
 }
 
@@ -545,155 +658,34 @@ h3:hover {
 }
 
 
-/* =================================
-   15. TABLET RESPONSIVENESS
-================================= */
-
-@media (max-width: 768px) {
-
-    .navbar {
-        padding: 12px 5px;
-    }
-
-    .navbar a {
-        margin: 6px 8px;
-        font-size: 13px;
-    }
-
-    form {
-        width: 90%;
-    }
-
-    .table-container {
-        width: 95%;
-    }
-
-    .achievement_images {
-        gap: 15px;
-    }
-
-}
-
-
-/* =================================
-   16. MOBILE RESPONSIVENESS
-================================= */
-
-@media (max-width: 480px) {
-
-    body {
-        font-size: 14px;
-    }
-
-    .navbar {
-        padding: 10px 5px;
-    }
-
-    .navbar a {
-        font-size: 11px;
-        margin: 5px 6px;
-    }
-
-    h1 {
-        font-size: 19px;
-        padding: 12px;
-        width: 92%;
-    }
-
-    h3 {
-        width: 90%;
-        font-size: 17px;
-    }
-
-    form {
-        width: 92%;
-        padding: 18px;
-        min-height: auto;
-    }
-
-    form input {
-        font-size: 16px;
-    }
-
-    p {
-        width: 92%;
-        margin: 15px auto;
-        padding: 14px;
-        text-align: left;
-    }
-
-    .my_list {
-        width: 90%;
-        font-size: 16px;
-        padding: 15px 25px;
-    }
-
-    .table {
-        font-size: 11px;
-    }
-
-    .table th,
-    .table td {
-        padding: 6px 3px;
-        border-width: 1px;
-    }
-
-    .achievement_images {
-        flex-direction: column;
-    }
-
-    .achievement_images img {
-        width: 90%;
-        max-width: 300px;
-        height: 200px;
-    }
-
-    .motivation-box {
-        font-size: 16px;
-        min-height: 100px;
-    }
-
-    .contact_me_buttons {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .contact_buttons {
-        width: min(85%, 250px);
-    }
-
-    .buttons {
-        width: 85%;
-    }
-
-    .my_details {
-        font-size: 20px;
-    }
-
-}
-
-
-/* =================================
-   17. REDUCED MOTION
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-
-}
 
 /* =========================================
    RESPONSIVE DESIGN - TABLETS
 ========================================= */
 
 @media (max-width: 768px) {
+
+    /* Navigation bar */
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 15px 10px;
+    }
+
+    .signature {
+        position: static;
+        width: 160px;
+        height: auto;
+        margin: 5px auto;
+    }
+
+    .navbar a {
+        font-size: 13px;
+        margin: 5px 8px;
+    }
 
     /* Main profile section */
     .my_name {
@@ -707,7 +699,6 @@ h3:hover {
         position: relative;
     }
 
-    /* Name heading */
     .heading_name {
         position: static;
         margin: 20px 0;
@@ -720,14 +711,12 @@ h3:hover {
         font-size: inherit;
     }
 
-    /* Course name */
     .computer-science-border {
         position: static;
         width: min(80%, 300px);
         margin: 15px auto;
     }
 
-    /* Profile image */
     .my_image {
         position: static;
         display: block;
@@ -737,15 +726,12 @@ h3:hover {
         margin: 25px auto;
     }
 
-    /* Explore text */
     .explore {
         position: static;
         text-align: center;
         margin: 15px auto;
-        font-size: 22px;
     }
 
-    /* Description */
     .description {
         position: static;
         width: 90%;
@@ -754,17 +740,26 @@ h3:hover {
         text-align: center;
     }
 
-    /* Social buttons */
     #LinkedIn_button,
     #github_buttons {
         position: static;
         margin: 10px;
     }
 
-    /* Navigation */
-    .navbar a {
-        margin: 6px 8px;
-        font-size: 13px;
+    /* Registration form */
+    form {
+        width: 90%;
+        min-height: auto;
+    }
+
+    /* Timetable */
+    .table-container {
+        width: 95%;
+        overflow-x: auto;
+    }
+
+    .table {
+        min-width: 700px;
     }
 
     /* Certificates */
@@ -773,7 +768,13 @@ h3:hover {
     }
 
     .achievement_images img {
+        width: 45%;
         max-width: 280px;
+    }
+
+    /* Contact section */
+    .contact_me_buttons {
+        flex-wrap: wrap;
     }
 }
 
@@ -787,23 +788,94 @@ h3:hover {
     body {
         font-size: 14px;
     }
-
+   
     /* Navigation bar */
-    .navbar {
-        padding: 10px 5px;
-    }
+  
+/* MOBILE NAVBAR */
 
-    .navbar a {
-        display: inline-block;
-        font-size: 11px;
-        margin: 5px 6px;
-    }
+.navbar {
+    min-height: 70px;
+    padding: 8px 12px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo on left */
+
+.signature {
+    width: 125px;
+    height: 50px;
+    margin: 0;
+}
+
+/* Dashboard on right */
+
+.menu-container {
+    position: relative;
+    height: auto;
+    margin-left: auto;
+}
+
+.dashboard-button {
+    position: static;
+    padding: 9px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Home icon in exact centre */
+
+.home-button {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 35px;
+    height: 35px;
+}
+
+.home-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Dropdown menu */
+
+.menu-list {
+    top: calc(100% + 10px);
+    right: 0;
+    width: 190px;
+}
+
 
     /* Welcome heading */
     h1 {
         width: 94%;
         font-size: 18px;
         padding: 12px;
+    }
+
+    /* Registration form */
+    form {
+        width: 92%;
+        min-height: auto;
+        padding: 18px;
+        margin: 20px auto;
+    }
+
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="password"] {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    h3 {
+        width: 100%;
+        font-size: 17px;
     }
 
     /* Profile section */
@@ -814,6 +886,7 @@ h3:hover {
         padding: 20px 12px;
         margin: 20px auto;
         border-radius: 18px;
+
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -849,9 +922,9 @@ h3:hover {
     /* Profile image */
     .my_image {
         position: static;
+        display: block;
         width: min(75%, 230px);
         height: 280px;
-        display: block;
         object-fit: cover;
         margin: 20px auto;
         border-radius: 12px;
@@ -891,7 +964,7 @@ h3:hover {
         text-align: center;
     }
 
-    /* Details heading */
+    /* Section headings */
     .my_details {
         font-size: 20px;
         margin: 25px auto;
@@ -905,7 +978,7 @@ h3:hover {
     }
 
     /* Timetable */
-  .table-container {
+    .table-container {
         width: 100%;
         overflow-x: auto;
         overflow-y: hidden;
@@ -923,37 +996,25 @@ h3:hover {
         white-space: nowrap;
     }
 
-    /* Registration form */
-    form {
-        width: 92%;
-        min-height: auto;
-        padding: 18px;
+    /* Certificates - two columns */
+    .achievement_images {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+        padding: 8px;
+        margin: 20px auto;
     }
 
-    form input {
-        font-size: 16px;
+    .achievement_images img {
+        width: 100%;
+        max-width: none;
+        height: 150px;
+        object-fit: contain;
+        padding: 5px;
+        border: 2px solid green;
+        border-radius: 12px;
     }
-
-    /* Certificates */
-   /* Two certificate boxes side by side on mobile */
-.achievement_images {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-    padding: 8px;
-    margin: 20px auto;
-}
-
-.achievement_images img {
-    width: 100%;
-    max-width: none;
-    height: 150px;
-    object-fit: contain;
-    padding: 5px;
-    border: 2px solid green;
-    border-radius: 12px;
-}
 
     /* Motivation */
     .motivation-box {
@@ -998,6 +1059,10 @@ h3:hover {
         height: 250px;
     }
 
+    .signature {
+        width: 110px;
+    }
+
     .navbar a {
         font-size: 10px;
         margin: 4px;
@@ -1005,5 +1070,29 @@ h3:hover {
 
     .computer-science-border {
         width: 95%;
+    }
+
+    .achievement_images {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement_images img {
+        height: 180px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
