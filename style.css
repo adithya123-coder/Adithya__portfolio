@@ -405,6 +405,12 @@ h3:hover {
     border-bottom: 2px solid rgb(205, 150, 189);
     padding-bottom: 5px;
 }
+.navbar a:active{
+    color: rgb(93, 15, 69);
+    border-bottom: 2px solid rgb(205, 150, 189);
+    padding-bottom: 5px;
+   transition-delay: 3sec;
+}
 
 
 /* =================================
@@ -414,12 +420,15 @@ h3:hover {
 .my_details {
     text-align: center;
     color: green;
-    font-size: clamp(20px, 4vw, 25px);
+    font-size: clamp(30px, 5vw, 30px);
     text-transform: uppercase;
     width: fit-content;
     max-width: 95%;
-    margin: 25px auto;
+    margin: 30px auto;
     position: relative;
+   
+    
+   
 }
 
 .my_details::after {
@@ -439,12 +448,86 @@ h3:hover {
 }
 
 
+
+
 /* =================================
-   9. PARAGRAPH
+   9. PROJECTS SECTION
 ================================= */
 
+.my_certificates {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 5px 30px auto;
+    padding: 10px;
+}
+
+/* Main project card */
+.my_projects_container {
+    width: min(90%, 400px);
+    height: 500px;
+    margin: 25px auto;
+    border: 3px solid green;
+    border-radius: 15px;
+    padding: 2px;
+
+    background-image: linear-gradient(
+        to bottom right,
+        #ede49b,
+        #d86eaa
+    );
+
+    box-shadow: 5px 5px 10px gray;
+    transition: 0.4s;
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Card hover effect */
+.my_projects_container:hover {
+    transform: scale(1.05);
+}
+
+/* Project image */
+.certificate_image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border: 2px solid pink;
+    border-radius: 20px;
+    margin: 0 auto;
+    display: block;
+}
+
+/* Project title */
+.project_heading {
+    text-align: center;
+    font-size: 22px;
+    color: #16852B;
+    position: absolute;
+    left:10px;
+    margin:7px;
+}
 
 
+/* Project description - hidden initially */
+.project_description {
+    transform: translateY(20px);
+    margin:20px;
+    font-size: 15px;
+    color: #352D24;
+    text-align: left;
+    transition: 0.4s ease;
+}
+.project_description b{
+    color: #2F0D8D;
+}
+
+
+/* Optional: slightly highlight the title on hover */
 
 /* =================================
    10. ORDERED LIST AND SKILLS
@@ -559,7 +642,6 @@ h3:hover {
 .achievement_images img:active {
     transform: scale(0.95);
 }
-
 
 /* =================================
    13. MOTIVATION SECTION
@@ -1095,4 +1177,205 @@ h3:hover {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* =========================================
+   PROJECT SECTION - DESKTOP
+========================================= */
+
+/* Keep normal desktop project layout */
+@media (min-width: 769px) {
+
+    .project-scroll-row {
+        display: contents;
+    }
+
+}
+
+
+/* =========================================
+   PROJECT SECTION - MOBILE SCROLLING
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* Main projects container */
+    .my_certificates {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 25px;
+        margin: 15px auto;
+        padding: 5px 0;
+    }
+
+    /* Each independent horizontal scrollbar */
+    .project-scroll-row {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+
+        width: 100%;
+        gap: 15px;
+
+        padding: 10px 5% 18px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+
+        -webkit-overflow-scrolling: touch;
+
+        /* Keep each row independent */
+        overscroll-behavior-x: contain;
+    }
+
+    /* Individual project cards */
+    .project-scroll-row .my_projects_container {
+        flex: 0 0 85%;
+        width: 85%;
+        max-width: 360px;
+        min-width: 0;
+
+        height: auto;
+        margin: 0;
+        padding: 7px;
+
+        scroll-snap-align: center;
+
+        overflow: hidden;
+
+        /* Remove zoom effect */
+        transform: none;
+        transition: none;
+    }
+
+    /* Disable hover zoom */
+    .project-scroll-row .my_projects_container:hover {
+        transform: none;
+    }
+
+    /* Project content */
+    .project-scroll-row .my_projects {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Project images */
+    .project-scroll-row .certificate_image {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    /* Project title */
+    .project-scroll-row .project_heading {
+        position: static;
+        display: block;
+
+        width: 100%;
+        margin: 12px 0;
+
+        font-size: 19px;
+        text-align: center;
+    }
+
+    /* Project description */
+    .project-scroll-row .project_description {
+        display: block;
+
+        margin: 10px;
+        padding: 0;
+
+        font-size: 14px;
+        line-height: 1.6;
+
+        text-align: left;
+
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+
+        overflow-wrap: break-word;
+    }
+
+    /* Horizontal scrollbar - Chrome, Edge and Safari */
+    .project-scroll-row::-webkit-scrollbar {
+        display: block;
+        height: 8px;
+    }
+
+    .project-scroll-row::-webkit-scrollbar-track {
+        background: #f5c8d7;
+        border-radius: 10px;
+    }
+
+    .project-scroll-row::-webkit-scrollbar-thumb {
+        background: #16852B;
+        border-radius: 10px;
+    }
+
+    /* Firefox scrollbar */
+    .project-scroll-row {
+        scrollbar-width: auto;
+        scrollbar-color: #16852B #f5c8d7;
+    }
+
+}
+
+
+/* =========================================
+   PROJECT SECTION - SMALL PHONES
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .project-scroll-row {
+        gap: 12px;
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .project-scroll-row .my_projects_container {
+        flex-basis: 88%;
+        width: 88%;
+    }
+
+    .project-scroll-row .project_heading {
+        font-size: 18px;
+    }
+
+    .project-scroll-row .project_description {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media screen and (max-width: 350px) {
+
+    .project-scroll-row .my_projects_container {
+        flex-basis: 92%;
+        width: 92%;
+    }
+
+    .project-scroll-row .project_heading {
+        font-size: 17px;
+    }
+
+    .project-scroll-row .project_description {
+        font-size: 12px;
+    }
+
 }
