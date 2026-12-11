@@ -3,181 +3,186 @@
 // 1. REGISTRATION FORM - SCREEN TRANSITION
 // =======================================
 
-let form = document.querySelector("#registration-form");
+const form = document.querySelector("#registration-form");
 
-form.addEventListener("submit", function(event) {
+if (form) {
+    form.addEventListener("submit", function(event) {
 
-    // Prevent the page from refreshing
-    event.preventDefault();
+        event.preventDefault();
 
-    alert("Registration Successful! Welcome to my portfolio.");
+        alert("Registration Successful! Welcome to my portfolio.");
 
-    // Hide the welcome heading and registration form
-    document.querySelectorAll(".first-screen").forEach(function(section) {
-        section.style.display = "none";
+        document.querySelectorAll(".first-screen").forEach(function(section) {
+            section.style.display = "none";
+        });
+
+        const portfolio = document.querySelector("#portfolio-content");
+
+        portfolio.classList.add("show-content");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
     });
-
-    // Display the complete portfolio
-    let portfolio = document.querySelector("#portfolio-content");
-
-    portfolio.classList.add("show-content");
-
-    // Move to the beginning of the portfolio
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
+}
 
 
-// DASHBOARD MENU
+// =======================================
+// 2. DASHBOARD MENU
+// =======================================
 
+const menuButton = document.querySelector("#menu-toggle");
+const menu = document.querySelector("#nav-menu");
 
-// GET DASHBOARD BUTTON AND MENU
+if (menuButton && menu) {
 
-let menuButton = document.querySelector("#menu-toggle");
+    menuButton.addEventListener("click", function(event) {
 
-let menu = document.querySelector("#nav-menu");
+        event.stopPropagation();
 
+        menu.classList.toggle("active");
 
-// OPEN AND CLOSE MENU
-
-menuButton.addEventListener("click", function() {
-
-    menu.classList.toggle("active");
-
-});
-
-
-// CLOSE MENU AFTER CLICKING A LINK
-
-let links = document.querySelectorAll("#nav-menu a");
-
-links.forEach(function(link) {
-
-    link.addEventListener("click", function() {
-
-        menu.classList.remove("active");
+        menuButton.setAttribute(
+            "aria-expanded",
+            menu.classList.contains("active")
+        );
 
     });
 
-});
+    // Close menu after clicking a link
+    const links = document.querySelectorAll("#nav-menu a");
 
+    links.forEach(function(link) {
 
-// CLOSE MENU WHEN CLICKING OUTSIDE
+        link.addEventListener("click", function() {
 
-document.addEventListener("click", function(event) {
+            menu.classList.remove("active");
+            menuButton.setAttribute("aria-expanded", "false");
 
-    if (!event.target.closest(".menu-container")) {
+        });
 
-        menu.classList.remove("active");
+    });
 
-    }
+    // Close menu when clicking outside
+    document.addEventListener("click", function(event) {
 
-});
+        if (!event.target.closest(".menu-container")) {
 
+            menu.classList.remove("active");
+            menuButton.setAttribute("aria-expanded", "false");
 
-// Close menu when clicking outside
+        }
 
-document.addEventListener("click", function(event) {
+    });
 
-    if (!event.target.closest(".menu-container")) {
-
-        menuList.classList.remove("active");
-        menuButton.setAttribute("aria-expanded", "false");
-
-    }
-
-});
-
-// =======================================
-// 2. REGISTRATION HEADING HOVER EFFECT
-// =======================================
-
-let heading = document.querySelector(".heading_register");
-
-heading.addEventListener("mouseover", function() {
-
-    heading.textContent = "Hello my friend!";
-    heading.style.backgroundColor = "yellow";
-    heading.style.color = "purple";
-
-});
-
-heading.addEventListener("mouseout", function() {
-
-    heading.textContent = "Registration Form";
-    heading.style.backgroundColor = "";
-    heading.style.color = "";
-
-});
+}
 
 
 // =======================================
-// 3. SUBMIT BUTTON HOVER EFFECT
+// 3. REGISTRATION HEADING HOVER EFFECT
 // =======================================
 
-let submitButton = document.querySelector("form button");
+const heading = document.querySelector(".heading_register");
 
-submitButton.addEventListener("mouseover", function() {
+if (heading) {
 
-    submitButton.textContent = "Click me!";
-    submitButton.style.color = "purple";
-    submitButton.style.backgroundColor = "yellow";
+    heading.addEventListener("mouseover", function() {
 
-});
+        heading.textContent = "Hello my friend!";
+        heading.style.backgroundColor = "yellow";
+        heading.style.color = "purple";
 
-submitButton.addEventListener("mouseout", function() {
+    });
 
-    submitButton.textContent = "Submit";
-    submitButton.style.backgroundColor = "";
-    submitButton.style.color = "";
+    heading.addEventListener("mouseout", function() {
 
-});
+        heading.textContent = "Registration Form";
+        heading.style.backgroundColor = "";
+        heading.style.color = "";
 
+    });
 
-// =======================================
-// 4. ORDERED LIST HOVER EFFECT
-// =======================================
-
-let ol = document.querySelector("#list_section .my_list");
-
-// Store the original HTML
-let oldText = ol.innerHTML;
-
-ol.addEventListener("mouseover", function() {
-
-    ol.textContent = "Thank you for watching";
-
-    ol.style.textAlign = "center";
-    ol.style.fontSize = "32px";
-    ol.style.fontWeight = "bold";
-    ol.style.width = "min(90%, 400px)";
-
-});
-
-ol.addEventListener("mouseout", function() {
-
-    ol.innerHTML = oldText;
-
-    ol.style.textAlign = "";
-    ol.style.fontSize = "";
-    ol.style.fontWeight = "";
-    ol.style.width = "";
-
-});
+}
 
 
 // =======================================
-// 5. ACHIEVEMENT IMAGE CLICK EVENTS
+// 4. SUBMIT BUTTON HOVER EFFECT
 // =======================================
 
-let achievementImages = document.querySelectorAll(
-    ".achievement_images img"
+const submitButton = document.querySelector("form button");
+
+if (submitButton) {
+
+    submitButton.addEventListener("mouseover", function() {
+
+        submitButton.textContent = "Click me!";
+        submitButton.style.color = "purple";
+        submitButton.style.backgroundColor = "yellow";
+
+    });
+
+    submitButton.addEventListener("mouseout", function() {
+
+        submitButton.textContent = "Submit";
+        submitButton.style.backgroundColor = "";
+        submitButton.style.color = "";
+
+    });
+
+}
+
+
+// =======================================
+// 5. ORDERED LIST HOVER EFFECT
+// =======================================
+
+// Check whether the list exists before accessing it
+
+const ol = document.querySelector("#list_section .my_list");
+
+if (ol) {
+
+    const oldText = ol.innerHTML;
+
+    ol.addEventListener("mouseover", function() {
+
+        ol.textContent = "Thank you for watching";
+
+        ol.style.textAlign = "center";
+        ol.style.fontSize = "32px";
+        ol.style.fontWeight = "bold";
+        ol.style.width = "min(90%, 400px)";
+
+    });
+
+    ol.addEventListener("mouseout", function() {
+
+        ol.innerHTML = oldText;
+
+        ol.style.textAlign = "";
+        ol.style.fontSize = "";
+        ol.style.fontWeight = "";
+        ol.style.width = "";
+
+    });
+
+}
+
+
+// =======================================
+// 6. CERTIFICATE IMAGE CLICK EVENTS
+// =======================================
+
+// Your current HTML uses certificate_images,
+// not achievement_images.
+
+const achievementImages = document.querySelectorAll(
+    ".certificate_images img"
 );
 
-let certificateLinks = [
+const certificateLinks = [
 
     "https://www.linkedin.com/feed/update/urn:li:activity:7519597200826413056/",
 
@@ -201,46 +206,55 @@ achievementImages.forEach(function(image, index) {
 
     image.addEventListener("click", function() {
 
-        window.open(
-            certificateLinks[index],
-            "_blank",
-            "noopener,noreferrer"
-        );
+        if (certificateLinks[index]) {
+
+            window.open(
+                certificateLinks[index],
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        }
 
     });
-});
-
-
-// =======================================
-// 6. MOTIVATION BUTTON HOVER EFFECT
-// =======================================
-
-let button = document.querySelector("#next-line");
-
-button.addEventListener("mouseover", function() {
-
-    button.textContent = "Click me!";
-    button.style.color = "purple";
-    button.style.backgroundColor = "yellow";
-
-});
-
-button.addEventListener("mouseout", function() {
-
-    button.textContent = "Next Line";
-    button.style.backgroundColor = "";
-    button.style.color = "";
 
 });
 
 
 // =======================================
-// 7. MOTIVATIONAL QUOTES
+// 7. MOTIVATION BUTTON HOVER EFFECT
 // =======================================
 
-let para = document.querySelector("#motivation-line");
+const button = document.querySelector("#next-line");
 
-let quotes = [
+if (button) {
+
+    button.addEventListener("mouseover", function() {
+
+        button.textContent = "Click me!";
+        button.style.color = "purple";
+        button.style.backgroundColor = "yellow";
+
+    });
+
+    button.addEventListener("mouseout", function() {
+
+        button.textContent = "Next Line";
+        button.style.backgroundColor = "";
+        button.style.color = "";
+
+    });
+
+}
+
+
+// =======================================
+// 8. MOTIVATIONAL QUOTES
+// =======================================
+
+const para = document.querySelector("#motivation-line");
+
+const quotes = [
 
     "The only way to do great work is to love what you do. - Steve Jobs",
 
@@ -252,44 +266,67 @@ let quotes = [
 
 let index = 0;
 
-
-// Display the first quote automatically
-
 function displayQuote() {
 
-    para.textContent = quotes[index];
+    if (para) {
+        para.textContent = quotes[index];
+    }
 
 }
 
+// Display the first quote automatically
 displayQuote();
-
 
 // Display the next quote when clicking the button
 
-button.addEventListener("click", function() {
+if (button && para) {
 
-    index++;
+    button.addEventListener("click", function() {
 
-    if (index === quotes.length) {
+        index++;
 
-        index = 0;
+        if (index >= quotes.length) {
+            index = 0;
+        }
 
-    }
+        displayQuote();
 
-    displayQuote();
+    });
 
-});
-let subject = ["Cyber Security |", "Block Chain | ", "Full Stack  |", "Python  |", "AIML  |"];
+}
+
+
+// =======================================
+// 9. AUTOMATIC SUBJECT CHANGING
+// =======================================
+
+const subject = [
+    "Cyber Security |",
+    "Block Chain |",
+    "Full Stack |",
+    "Python |",
+    "AIML |"
+];
 
 let indexs = 0;
 
-setInterval(function () {
-    document.querySelector(".subjects").innerText = subject[indexs];
+const subjectElement = document.querySelector(".subjects");
 
-    indexs++;
+if (subjectElement) {
 
-    if (indexs >= subject.length) {
-        indexs= 0;
-    }
+    // Display the first subject immediately
+    subjectElement.textContent = subject[indexs];
 
-}, 1000);
+    setInterval(function() {
+
+        indexs++;
+
+        if (indexs >= subject.length) {
+            indexs = 0;
+        }
+
+        subjectElement.textContent = subject[indexs];
+
+    }, 1000);
+
+}

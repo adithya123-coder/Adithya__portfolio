@@ -420,7 +420,7 @@ h3:hover {
 .my_details {
     text-align: center;
     color: green;
-    font-size: clamp(30px, 5vw, 30px);
+    font-size: clamp(40px, 5vw, 40px);
     text-transform: uppercase;
     width: fit-content;
     max-width: 95%;
@@ -449,6 +449,95 @@ h3:hover {
 
 
 
+/* =========================================
+   ACHIEVEMENTS SECTION - DESKTOP
+========================================= */
+.my_achievements_heading{
+    color:#1ca535;
+    margin:20px auto;
+   text-transform:uppercase ;
+   margin:0px 80px auto;
+   font-size: 30px;
+  text-decoration:underline;
+}
+.my_achievements_heading span{
+    color:red;
+    text-decoration:underline;
+}
+#achievement_highlights{
+    background: linear-gradient(135deg, #f5d6c6, #ffe8dc);
+}
+.achievement-scroll {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    width: 95%;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+.achievement-card {
+     width: min(90%, 400px);
+    height: 530px;
+    margin: 25px auto;
+    border: 3px solid green;
+    border-radius: 15px;
+    padding: 2px;
+
+    background-image: linear-gradient(
+        to bottom right,
+        #ede49b,
+        #d86eaa
+    );
+
+    box-shadow: 5px 5px 10px gray;
+    transition: 0.4s;
+    cursor: pointer;
+
+    position: relative;
+}
+.achievement-card:hover{
+        transform: scale(1.05);
+}
+
+.achievement-card img {
+        width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border: 2px solid pink;
+    border-radius: 20px;
+    margin: 0 auto;
+    display: block;
+}
+
+.achievement-info h3 {
+    width: 100%;
+    margin: 0px 0 0px;
+    padding: 5px;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: #16852B;
+    font-size: 21px;
+    text-align: center;
+}
+
+.achievement-info p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 2px 0;
+   
+}
+
+.achievement-info b {
+    color: #2F0D8D;
+}
+
 
 /* =================================
    9. PROJECTS SECTION
@@ -461,6 +550,10 @@ h3:hover {
     flex-wrap: wrap;
     margin: 5px 30px auto;
     padding: 10px;
+
+}
+#skills_section{
+     background: linear-gradient(135deg, #f5d6c6, #ffe8dc);
 }
 
 /* Main project card */
@@ -607,7 +700,7 @@ h3:hover {
    12. ACHIEVEMENT IMAGES
 ================================= */
 
-.achievement_images {
+.certificate_images {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -617,7 +710,7 @@ h3:hover {
     padding: 10px;
 }
 
-.achievement_images img {
+.certificate_images img {
     width: min(90%, 300px);
     height: 220px;
     object-fit: contain;
@@ -634,12 +727,12 @@ h3:hover {
     cursor: pointer;
 }
 
-.achievement_images img:hover {
+.certificate_images img:hover {
     transform: scale(1.04);
     border-color: red;
 }
 
-.achievement_images img:active {
+.certificate_images img:active {
     transform: scale(0.95);
 }
 
@@ -649,18 +742,25 @@ h3:hover {
 
 .motivation-box {
     width: min(90%, 650px);
-    min-height: 100px;
+    min-height: 125px;
     margin: 25px auto;
     padding: 25px 20px;
+
     background-color: lightgreen;
     border-left: 10px solid red;
     border-radius: 10px;
-    text-align: center;
-    font-size: 20px;
+
     color: darkgreen;
+    font-size: 20px;
+    font-style: space;
+    text-align: center;
+    line-height: 1.6;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    overflow-wrap: anywhere;
     box-shadow: 2px 3px 8px pink;
 }
 
@@ -845,11 +945,11 @@ h3:hover {
     }
 
     /* Certificates */
-    .achievement_images {
+    .certificate_images {
         gap: 15px;
     }
 
-    .achievement_images img {
+    .certificate_imagesimg {
         width: 45%;
         max-width: 280px;
     }
@@ -1048,7 +1148,7 @@ h3:hover {
 
     /* Section headings */
     .my_details {
-        font-size: 20px;
+        font-size: 24px;
         margin: 25px auto;
     }
 
@@ -1079,7 +1179,7 @@ h3:hover {
     }
 
     /* Certificates - two columns */
-    .achievement_images {
+    .certificate_images {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -1088,7 +1188,7 @@ h3:hover {
         margin: 20px auto;
     }
 
-    .achievement_images img {
+    .certificate_images img {
         width: 100%;
         max-width: none;
         height: 150px;
@@ -1154,11 +1254,11 @@ h3:hover {
         width: 95%;
     }
 
-    .achievement_images {
+    .certificate_images {
         grid-template-columns: 1fr;
     }
 
-    .achievement_images img {
+    .certificate_images img {
         height: 180px;
     }
 }
@@ -1376,6 +1476,147 @@ h3:hover {
 
     .project-scroll-row .project_description {
         font-size: 12px;
+    }
+
+}
+
+
+
+/* =========================================
+   ACHIEVEMENTS - MOBILE SCROLLING
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .achievement_section {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .my_achievements_heading {
+        width: 100%;
+        margin: 25px auto 15px;
+        text-align: center;
+        font-size: clamp(19px, 5vw, 25px);
+    }
+
+    /* Horizontal scrolling image row */
+    .achievement-scroll {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
+
+        width: 100%;
+        gap: 15px;
+
+        padding: 10px 5% 20px;
+
+        overflow-x: scroll;
+        overflow-y: hidden;
+
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    /* Individual image blocks */
+    .achievement-card {
+        flex: 0 0 82%;
+        width: 82%;
+        max-width: 330px;
+        min-width: 0;
+
+        padding: 7px;
+        margin: 0;
+
+        scroll-snap-align: center;
+    }
+
+    .achievement-card img {
+        width: 100%;
+        height: 240px;
+        object-fit: contain;
+    }
+
+    /* Scrollbar appearance */
+    .achievement-scroll::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .achievement-scroll::-webkit-scrollbar-track {
+        background: #f5c8d7;
+        border-radius: 10px;
+    }
+
+    .achievement-scroll::-webkit-scrollbar-thumb {
+        background: #16852B;
+        border-radius: 10px;
+    }
+
+    .achievement-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #16852B #f5c8d7;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE PHONES
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .achievement-scroll {
+        gap: 12px;
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .achievement-card {
+        flex-basis: 88%;
+
+    }
+.my_achievements_heading{
+    font-size: 20px;
+    text-align: left;
+    margin-left: 20px;
+
+}
+    .achievement-card img {
+        height: 240px;
+        object-fit: fill;
+        margin-top:5px;
+        margin-bottom: 0px;
+        padding:0px;
+    }
+}
+
+/* ACHIEVEMENT CARD CONTENT */
+
+.achievement-info {
+    padding: 15px;
+    color: #352D24;
+    text-align: left;
+}
+
+
+
+@media (max-width: 768px) {
+
+    .achievement-info {
+        padding: 10px;
+    }
+
+    .achievement-info h3 {
+        font-size: 17px;
+    }
+
+    .achievement-info p {
+        font-size: 13px;
     }
 
 }
