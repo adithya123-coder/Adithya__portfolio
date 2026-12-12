@@ -1,32 +1,73 @@
 
+
 // =======================================
-// 1. REGISTRATION FORM - SCREEN TRANSITION
+// 1. PORTFOLIO AND FORM VIEW SWITCHING
 // =======================================
 
-const form = document.querySelector("#registration-form");
+const portfolio = document.querySelector("#portfolio-content");
+const formView = document.querySelector("#form-view");
 
-if (form) {
-    form.addEventListener("submit", function(event) {
+const openFormButton = document.querySelector("#open-form");
+const backButton = document.querySelector("#back-to-portfolio");
 
-        event.preventDefault();
+const registrationForm = document.querySelector("#registration-form");
 
-        alert("Registration Successful! Welcome to my portfolio.");
 
-        document.querySelectorAll(".first-screen").forEach(function(section) {
-            section.style.display = "none";
-        });
+// OPEN REGISTRATION FORM
 
-        const portfolio = document.querySelector("#portfolio-content");
+openFormButton.addEventListener("click", function(event) {
 
-        portfolio.classList.add("show-content");
+    event.preventDefault();
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+    portfolio.style.display = "none";
 
+    formView.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
-}
+
+});
+
+
+// BACK TO PORTFOLIO
+
+backButton.addEventListener("click", function() {
+
+    formView.classList.remove("active");
+
+    portfolio.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+// FORM SUBMISSION
+
+registrationForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Form submitted successfully!");
+
+    registrationForm.reset();
+
+    formView.classList.remove("active");
+
+    portfolio.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
 
 
 // =======================================

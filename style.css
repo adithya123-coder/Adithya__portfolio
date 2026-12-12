@@ -1620,3 +1620,57 @@ h3:hover {
     }
 
 }
+
+/* ==================================
+   PORTFOLIO AND REGISTRATION VIEWS
+================================== */
+
+/* Portfolio is visible by default */
+
+#portfolio-content {
+    display: block;
+}
+
+/* Registration form is hidden initially */
+
+#form-view {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #f5d6c6,
+        #ffe8dc
+    );
+}
+
+/* Display form when selected */
+
+#form-view.active {
+    display: block;
+}
+
+/* Back button */
+
+#back-to-portfolio {
+    display: block;
+    width: 200px;
+    margin-top: 20px;
+ 
+    background: #4b0c65;
+    color: white;
+
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#back-to-portfolio:hover {
+    background: #78149c;
+   
+}

@@ -15,52 +15,65 @@
 
     <!-- FIRST SCREEN: WELCOME HEADING -->
 
-    <section id="heading" class="first-screen">
-        <h1>Welcome to Adithya's Portfolio</h1>
-    </section>
+    
 
 
     <!-- FIRST SCREEN: REGISTRATION FORM -->
 
-    <section id="form_section" class="first-screen">
+<!-- REGISTRATION FORM VIEW: HIDDEN INITIALLY -->
 
-        <form id="registration-form">
+<section id="form-view">
+   <h1>Welcome to Adithya's Portfolio</h1>
+    <form id="registration-form">
+<h3 class="heading_register">Registration Form</h3>
+      
 
-            <h3 class="heading_register">Registration Form</h3>
+        <label for="name">Name:</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            required
+        >
 
-            <label for="name">Name:</label>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter your name"
-                required
-            >
+        <label for="email">Email:</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
 
-            <label for="email">Email:</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-            >
+        <label for="password">Password:</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter a strong password"
+            required
+            minlength="6"
+        >
 
-            <label for="password">Password:</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter a strong password"
-                required
-                minlength="6"
-            >
+        <button type="submit">Submit</button>
 
-            <button type="submit">Submit</button>
+        <!-- BACK BUTTON -->
+      
 
-        </form>
+    </form>
+  <button type="button" id="back-to-portfolio">
+            ← Back to Portfolio
+        </button>
+</section>
 
-    </section>
+
+<!-- MAIN PORTFOLIO VIEW -->
+
+<div id="portfolio-content">
+
+    <!-- KEEP YOUR EXISTING NAVBAR AND ALL PORTFOLIO SECTIONS HERE -->
+
 
 
     <!-- MAIN PORTFOLIO: HIDDEN INITIALLY -->
@@ -105,6 +118,7 @@
             <a href="#motivation_section">Motivation</a>
 
             <a href="#contact_me">Contact</a>
+            <a href="#" id="open-form">Registration Form</a>
 
         </div>
 
