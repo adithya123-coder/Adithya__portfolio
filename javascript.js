@@ -1,77 +1,111 @@
 
-
-// =======================================
-// 1. PORTFOLIO AND FORM VIEW SWITCHING
-// =======================================
+ // =======================================
+ // 1. PORTFOLIO INTERFACE NAVIGATION
+ // =======================================
 
 const portfolio = document.querySelector("#portfolio-content");
 const formView = document.querySelector("#form-view");
-
-const openFormButton = document.querySelector("#open-form");
+const registrationForm = document.querySelector("#registration-form");
 const backButton = document.querySelector("#back-to-portfolio");
 
-const registrationForm = document.querySelector("#registration-form");
+// Main interfaces.
+// Data, Motivation and Contact are inside Details.
+const pageIds = [
+    "list_section",
+    "achievement_highlights",
+    "skills_section",
+    "achievements_section"
+];
+
+const pages = pageIds
+    .map(function(id) {
+        return document.getElementById(id);
+    })
+    .filter(Boolean);
 
 
-// OPEN REGISTRATION FORM
+// Add Back to Dashboard buttons to separate interfaces.
+pages.forEach(function(page, index) {
 
-openFormButton.addEventListener("click", function(event) {
+    if (index === 0) return;
 
-    event.preventDefault();
+    const back = document.createElement("button");
 
-    portfolio.style.display = "none";
+    back.type = "button";
+    back.className = "section-back-button";
+    back.textContent = "← Back to Dashboard";
 
-    formView.classList.add("active");
+    back.addEventListener("click", function() {
+        showPage("list_section");
+    });
+
+    page.prepend(back);
+});
+
+
+// Close navigation menu.
+function closeMenu() {
+
+    const menu = document.querySelector("#nav-menu");
+    const menuButton = document.querySelector("#menu-toggle");
+
+    if (menu) {
+        menu.classList.remove("active");
+    }
+
+    if (menuButton) {
+        menuButton.setAttribute("aria-expanded", "false");
+    }
+}
+
+
+// Display selected interface.
+function showPage(selectedId) {
+
+    pages.forEach(function(page) {
+        page.style.display = "none";
+    });
+
+    const selectedPage = document.getElementById(selectedId);
+
+    if (selectedPage && pageIds.includes(selectedId)) {
+        selectedPage.style.display = "block";
+    }
+
+    closeMenu();
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+}
 
-});
+
+// Return to Details/Home.
+function showPortfolioHome() {
+
+    if (formView) {
+        formView.classList.remove("active");
+    }
+
+    if (portfolio) {
+        portfolio.style.display = "block";
+    }
+
+    showPage("list_section");
+}
 
 
-// BACK TO PORTFOLIO
-
-backButton.addEventListener("click", function() {
-
-    formView.classList.remove("active");
-
+// Open the website on Details.
+if (portfolio) {
     portfolio.style.display = "block";
+}
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
-
-
-// FORM SUBMISSION
-
-registrationForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    alert("Form submitted successfully!");
-
-    registrationForm.reset();
-
-    formView.classList.remove("active");
-
-    portfolio.style.display = "block";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
-
+showPage("list_section");
 
 
 // =======================================
-// 2. DASHBOARD MENU
+// 2. NAVIGATION MENU
 // =======================================
 
 const menuButton = document.querySelector("#menu-toggle");
@@ -87,42 +121,143 @@ if (menuButton && menu) {
 
         menuButton.setAttribute(
             "aria-expanded",
-            menu.classList.contains("active")
+            menu.classList.contains("active") ? "true" : "false"
         );
-
     });
 
-    // Close menu after clicking a link
-    const links = document.querySelectorAll("#nav-menu a");
 
-    links.forEach(function(link) {
+    menu.querySelectorAll("a").forEach(function(link) {
 
-        link.addEventListener("click", function() {
+        link.addEventListener("click", function(event) {
 
-            menu.classList.remove("active");
-            menuButton.setAttribute("aria-expanded", "false");
+            // Registration Form.
+            if (link.id === "open-form") {
 
+                event.preventDefault();
+
+                if (portfolio) {
+                    portfolio.style.display = "none";
+                }
+
+                if (formView) {
+                    formView.classList.add("active");
+                }
+
+                closeMenu();
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+                return;
+            }
+
+
+            const target = link.getAttribute("href");
+
+            if (target && target.startsWith("#")) {
+
+                const pageId = target.substring(1);
+
+
+                // Data, Motivation and Contact
+                // are subsections inside Details.
+
+                if (
+                    pageId === "table_dir" ||
+                    pageId === "motivation_section" ||
+                    pageId === "contact_me"
+                ) {
+
+                    event.preventDefault();
+
+                    showPage("list_section");
+
+                    requestAnimationFrame(function() {
+
+                        const targetSection =
+                            document.getElementById(pageId);
+
+                        if (targetSection) {
+
+                            targetSection.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start"
+                            });
+                        }
+                    });
+
+                    return;
+                }
+
+
+                // Open other independent interfaces.
+                if (pageIds.includes(pageId)) {
+
+                    event.preventDefault();
+
+                    showPage(pageId);
+                }
+            }
         });
-
     });
 
-    // Close menu when clicking outside
+
+    // Close menu when clicking outside.
     document.addEventListener("click", function(event) {
 
         if (!event.target.closest(".menu-container")) {
-
-            menu.classList.remove("active");
-            menuButton.setAttribute("aria-expanded", "false");
-
+            closeMenu();
         }
-
     });
+}
 
+
+// Logo/Home navigation.
+document.querySelectorAll(
+    '.navbar a[href="#list_section"]'
+).forEach(function(link) {
+
+    link.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        showPage("list_section");
+    });
+});
+
+
+// =======================================
+// 3. REGISTRATION FORM
+// =======================================
+
+if (backButton) {
+
+    backButton.addEventListener("click", function() {
+
+        showPortfolioHome();
+    });
+}
+
+
+if (registrationForm) {
+
+    registrationForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        alert("Form submitted successfully!");
+
+        registrationForm.reset();
+
+        showPortfolioHome();
+    });
 }
 
 
 // =======================================
-// 3. REGISTRATION HEADING HOVER EFFECT
+// 4. REGISTRATION HEADING HOVER EFFECT
 // =======================================
 
 const heading = document.querySelector(".heading_register");
@@ -132,54 +267,58 @@ if (heading) {
     heading.addEventListener("mouseover", function() {
 
         heading.textContent = "Hello my friend!";
-        heading.style.backgroundColor = "yellow";
-        heading.style.color = "purple";
 
+        heading.style.backgroundColor = "yellow";
+
+        heading.style.color = "purple";
     });
+
 
     heading.addEventListener("mouseout", function() {
 
         heading.textContent = "Registration Form";
+
         heading.style.backgroundColor = "";
+
         heading.style.color = "";
-
     });
-
 }
 
 
 // =======================================
-// 4. SUBMIT BUTTON HOVER EFFECT
+// 5. SUBMIT BUTTON HOVER EFFECT
 // =======================================
 
-const submitButton = document.querySelector("form button");
+const submitButton = document.querySelector(
+    "#registration-form button[type='submit']"
+);
 
 if (submitButton) {
 
     submitButton.addEventListener("mouseover", function() {
 
         submitButton.textContent = "Click me!";
-        submitButton.style.color = "purple";
-        submitButton.style.backgroundColor = "yellow";
 
+        submitButton.style.color = "purple";
+
+        submitButton.style.backgroundColor = "yellow";
     });
+
 
     submitButton.addEventListener("mouseout", function() {
 
         submitButton.textContent = "Submit";
+
         submitButton.style.backgroundColor = "";
+
         submitButton.style.color = "";
-
     });
-
 }
 
 
 // =======================================
-// 5. ORDERED LIST HOVER EFFECT
+// 6. ORDERED LIST HOVER EFFECT
 // =======================================
-
-// Check whether the list exists before accessing it
 
 const ol = document.querySelector("#list_section .my_list");
 
@@ -192,32 +331,33 @@ if (ol) {
         ol.textContent = "Thank you for watching";
 
         ol.style.textAlign = "center";
-        ol.style.fontSize = "32px";
-        ol.style.fontWeight = "bold";
-        ol.style.width = "min(90%, 400px)";
 
+        ol.style.fontSize = "32px";
+
+        ol.style.fontWeight = "bold";
+
+        ol.style.width = "min(90%, 400px)";
     });
+
 
     ol.addEventListener("mouseout", function() {
 
         ol.innerHTML = oldText;
 
         ol.style.textAlign = "";
+
         ol.style.fontSize = "";
+
         ol.style.fontWeight = "";
+
         ol.style.width = "";
-
     });
-
 }
 
 
 // =======================================
-// 6. CERTIFICATE IMAGE CLICK EVENTS
+// 7. CERTIFICATE IMAGE CLICK EVENTS
 // =======================================
-
-// Your current HTML uses certificate_images,
-// not achievement_images.
 
 const achievementImages = document.querySelectorAll(
     ".certificate_images img"
@@ -240,8 +380,8 @@ const certificateLinks = [
     "https://lnkd.in/p/d5u5a7_s",
 
     "https://lnkd.in/p/dHHGRAEE"
-
 ];
+
 
 achievementImages.forEach(function(image, index) {
 
@@ -254,43 +394,42 @@ achievementImages.forEach(function(image, index) {
                 "_blank",
                 "noopener,noreferrer"
             );
-
         }
-
     });
-
 });
 
 
 // =======================================
-// 7. MOTIVATION BUTTON HOVER EFFECT
+// 8. MOTIVATION BUTTON HOVER EFFECT
 // =======================================
 
-const button = document.querySelector("#next-line");
+const motivationButton = document.querySelector("#next-line");
 
-if (button) {
+if (motivationButton) {
 
-    button.addEventListener("mouseover", function() {
+    motivationButton.addEventListener("mouseover", function() {
 
-        button.textContent = "Click me!";
-        button.style.color = "purple";
-        button.style.backgroundColor = "yellow";
+        motivationButton.textContent = "Click me!";
 
+        motivationButton.style.color = "purple";
+
+        motivationButton.style.backgroundColor = "yellow";
     });
 
-    button.addEventListener("mouseout", function() {
 
-        button.textContent = "Next Line";
-        button.style.backgroundColor = "";
-        button.style.color = "";
+    motivationButton.addEventListener("mouseout", function() {
 
+        motivationButton.textContent = "Next Line";
+
+        motivationButton.style.backgroundColor = "";
+
+        motivationButton.style.color = "";
     });
-
 }
 
 
 // =======================================
-// 8. MOTIVATIONAL QUOTES
+// 9. MOTIVATIONAL QUOTES
 // =======================================
 
 const para = document.querySelector("#motivation-line");
@@ -302,72 +441,74 @@ const quotes = [
     "Don't watch the clock; do what it does. Keep going. - Sam Levenson",
 
     "The future belongs to those who believe in the beauty of their dreams. - Eleanor Roosevelt"
-
 ];
 
-let index = 0;
+let quoteIndex = 0;
+
 
 function displayQuote() {
 
     if (para) {
-        para.textContent = quotes[index];
-    }
 
+        para.textContent = quotes[quoteIndex];
+    }
 }
 
-// Display the first quote automatically
+
 displayQuote();
 
-// Display the next quote when clicking the button
 
-if (button && para) {
+if (motivationButton && para) {
 
-    button.addEventListener("click", function() {
+    motivationButton.addEventListener("click", function() {
 
-        index++;
+        quoteIndex++;
 
-        if (index >= quotes.length) {
-            index = 0;
+        if (quoteIndex >= quotes.length) {
+            quoteIndex = 0;
         }
 
         displayQuote();
-
     });
-
 }
 
 
 // =======================================
-// 9. AUTOMATIC SUBJECT CHANGING
+// 10. AUTOMATIC SUBJECT CHANGING
 // =======================================
 
-const subject = [
+const subjects = [
+
     "Cyber Security |",
+
     "Block Chain |",
+
     "Full Stack |",
+
     "Python |",
+
     "AIML |"
 ];
 
-let indexs = 0;
+let subjectIndex = 0;
 
 const subjectElement = document.querySelector(".subjects");
 
+
 if (subjectElement) {
 
-    // Display the first subject immediately
-    subjectElement.textContent = subject[indexs];
+    subjectElement.textContent = subjects[subjectIndex];
+
 
     setInterval(function() {
 
-        indexs++;
+        subjectIndex++;
 
-        if (indexs >= subject.length) {
-            indexs = 0;
+        if (subjectIndex >= subjects.length) {
+            subjectIndex = 0;
         }
 
-        subjectElement.textContent = subject[indexs];
+        subjectElement.textContent = subjects[subjectIndex];
 
     }, 1000);
-
 }
