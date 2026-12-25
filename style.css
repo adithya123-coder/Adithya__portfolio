@@ -1731,7 +1731,16 @@ h3:hover {
     background: #78149c;
 }
 
-/* Spacing between profile details and motivation section */
-#motivation_section {
-    margin-top: 20px;
+/* Keep a clear 20px gap between profile details and motivation heading */
+#list_section > .my_name {
+    margin-bottom: 20px;
+}
+
+#list_section > #motivation_section {
+    display: flow-root;
+    margin-top: 0;
+}
+
+#list_section > #motivation_section > .my_details {
+    margin-top: 0;
 }
