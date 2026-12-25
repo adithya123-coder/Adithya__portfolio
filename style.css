@@ -1730,3 +1730,8 @@ h3:hover {
 #back-to-portfolio:hover {
     background: #78149c;
 }
+
+/* Spacing between profile details and motivation section */
+#motivation_section {
+    margin-top: 20px;
+}
